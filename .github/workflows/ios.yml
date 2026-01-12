@@ -26,6 +26,15 @@ jobs:
     - name: Get Flutter dependencies
       run: flutter pub get
     
+    - name: Create iOS project if needed
+      run: |
+        if [ ! -d "ios" ]; then
+          echo "📱 Criando projeto iOS..."
+          flutter create --platforms=ios --org com.consultomaq .
+        else
+          echo "✅ Projeto iOS já existe"
+        fi
+    
     - name: Install CocoaPods dependencies
       run: |
         cd ios
@@ -35,17 +44,88 @@ jobs:
     - name: Build iOS (no codesign)
       run: |
         flutter build ios --release --no-codesign
+        echo "✅ Build concluído"
     
-    - name: Upload iOS build artifacts
+    - name: Find and list build output
+      run: |
+        echo "🔍 Procurando arquivos de build..."
+        echo ""
+        echo "📁 Estrutura de build/ios:"
+        find build/ios -type f -name "*.app" -o -name "*.ipa" 2>/dev/null | head -20 || echo "Nenhum arquivo encontrado"
+        echo ""
+        echo "📁 Diretórios em build/ios:"
+        ls -la build/ios/ 2>/dev/null || echo "Diretório build/ios não existe"
+        echo ""
+        echo "📁 Procurando Runner.app:"
+        find build -name "Runner.app" -type d 2>/dev/null || echo "Runner.app não encontrado"
+    
+    - name: Create IPA from build
+      run: |
+        # Procurar o arquivo .app gerado
+        APP_PATH=$(find build/ios -name "Runner.app" -type d | head -1)
+        
+        if [ -z "$APP_PATH" ]; then
+          echo "❌ Runner.app não encontrado!"
+          echo "📁 Estrutura de build/ios:"
+          find build/ios -type d 2>/dev/null | head -20
+          exit 1
+        fi
+        
+        echo "✅ Runner.app encontrado em: $APP_PATH"
+        
+        # Criar diretório para IPA
+        mkdir -p build/ios/ipa
+        
+        # Criar estrutura do IPA (IPA é basicamente um ZIP com Payload/Runner.app)
+        cd $(dirname "$APP_PATH")
+        mkdir -p Payload
+        cp -r Runner.app Payload/
+        
+        # Criar IPA
+        zip -r ../ipa/Runner.ipa Payload
+        
+        # Verificar se foi criado
+        if [ -f ../ipa/Runner.ipa ]; then
+          echo "✅ IPA criado com sucesso!"
+          ls -lh ../ipa/Runner.ipa
+        else
+          echo "❌ Erro ao criar IPA"
+          exit 1
+        fi
+        
+        # Também copiar o .app para facilitar
+        cp -r Runner.app ../ipa/
+        
+        cd -
+    
+    - name: Verify IPA creation
+      run: |
+        echo "📦 Verificando artifacts criados:"
+        if [ -f build/ios/ipa/Runner.ipa ]; then
+          echo "✅ IPA encontrado:"
+          ls -lh build/ios/ipa/Runner.ipa
+        else
+          echo "⚠️  IPA não encontrado em build/ios/ipa/"
+          echo "📁 Conteúdo de build/ios/ipa/:"
+          ls -la build/ios/ipa/ 2>/dev/null || echo "Diretório vazio ou não existe"
+        fi
+    
+    - name: Upload iOS IPA artifact
       uses: actions/upload-artifact@v4
+      if: always()
       with:
-        name: ios-build
-        path: build/ios/ipa/*.ipa
+        name: ios-ipa
+        path: |
+          build/ios/ipa/*.ipa
+          build/ios/ipa/*.app
         retention-days: 30
+        if-no-files-found: warn
     
-    - name: Upload iOS build folder
+    - name: Upload iOS build folder (backup)
       uses: actions/upload-artifact@v4
+      if: always()
       with:
         name: ios-build-folder
         path: build/ios/
         retention-days: 7
+        if-no-files-found: warn
