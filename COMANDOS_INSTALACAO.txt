@@ -1,0 +1,46 @@
+═══════════════════════════════════════════════════════════════
+  COMANDOS PARA INSTALAR JAVA E COMPILAR O APK
+═══════════════════════════════════════════════════════════════
+
+1️⃣ INSTALAR JAVA JDK 17:
+───────────────────────────────────────────────────────────────
+sudo apt update
+sudo apt install -y openjdk-17-jdk
+
+2️⃣ CONFIGURAR JAVA_HOME:
+───────────────────────────────────────────────────────────────
+echo 'export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64' >> ~/.bashrc
+echo 'export PATH="$JAVA_HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+
+3️⃣ VERIFICAR INSTALAÇÃO:
+───────────────────────────────────────────────────────────────
+java -version
+javac -version
+echo $JAVA_HOME
+
+4️⃣ COMPILAR O APK:
+───────────────────────────────────────────────────────────────
+cd /home/willian/tracker_consultomaq
+flutter build apk --debug
+
+5️⃣ LOCALIZAÇÃO DO APK GERADO:
+───────────────────────────────────────────────────────────────
+build/app/outputs/flutter-apk/app-debug.apk
+
+═══════════════════════════════════════════════════════════════
+  OU USE O SCRIPT AUTOMÁTICO:
+═══════════════════════════════════════════════════════════════
+
+./install_java.sh
+
+═══════════════════════════════════════════════════════════════
+
+
+
+
+
+
+
+
+

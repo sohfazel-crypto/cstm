@@ -1,0 +1,47 @@
+═══════════════════════════════════════════════════════════════
+  O QUE A API PRECISA RETORNAR PARA REMOVER PENDENTES
+═══════════════════════════════════════════════════════════════
+
+✅ SUCESSO (Remove da fila):
+   Status HTTP: 200, 201, 202, 204, ou qualquer entre 200-299
+   
+   Exemplo:
+   HTTP/1.1 200 OK
+   {
+     "status": "success"
+   }
+
+❌ ERRO (Mantém na fila):
+   Status HTTP: 400, 401, 403, 404, 429, 500, ou qualquer fora de 200-299
+   
+   Exemplo:
+   HTTP/1.1 400 Bad Request
+   {
+     "error": "Dados inválidos"
+   }
+
+═══════════════════════════════════════════════════════════════
+
+IMPORTANTE:
+  • O app verifica APENAS o STATUS CODE
+  • O conteúdo do body NÃO importa
+  • Pode retornar JSON vazio {} ou qualquer coisa
+  • Só precisa ser status 200-299
+
+═══════════════════════════════════════════════════════════════
+
+EXEMPLOS QUE FUNCIONAM:
+
+✅ HTTP 200 OK (qualquer body)
+✅ HTTP 201 Created (qualquer body)  
+✅ HTTP 204 No Content (sem body)
+✅ Qualquer status entre 200-299
+
+EXEMPLOS QUE NÃO FUNCIONAM:
+
+❌ HTTP 400 Bad Request
+❌ HTTP 401 Unauthorized
+❌ HTTP 500 Internal Server Error
+❌ Qualquer status fora de 200-299
+
+═══════════════════════════════════════════════════════════════

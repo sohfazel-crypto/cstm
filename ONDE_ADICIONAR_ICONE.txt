@@ -1,0 +1,48 @@
+═══════════════════════════════════════════════════════════════
+  ONDE ADICIONAR A IMAGEM DO ÍCONE
+═══════════════════════════════════════════════════════════════
+
+📍 CAMINHO EXATO:
+
+/home/willian/tracker_consultomaq/assets/icon/icon.png
+
+═══════════════════════════════════════════════════════════════
+
+📋 PASSOS:
+
+1. Abra o gerenciador de arquivos
+2. Navegue até: /home/willian/tracker_consultomaq/assets/icon/
+3. Copie o logo CONSULTOMAQ para esta pasta
+4. Renomeie para: icon.png
+
+OU via terminal:
+
+cd /home/willian/tracker_consultomaq/assets/icon/
+# Cole o arquivo aqui e renomeie para icon.png
+
+═══════════════════════════════════════════════════════════════
+
+📐 ESPECIFICAÇÕES DA IMAGEM:
+
+✅ Formato: PNG
+✅ Nome: icon.png (exatamente este nome)
+✅ Tamanho: 1024x1024 pixels (ou maior)
+✅ Fundo: Preto ou transparente
+✅ Conteúdo: Logo CONSULTOMAQ completo
+
+═══════════════════════════════════════════════════════════════
+
+🚀 APÓS ADICIONAR A IMAGEM, EXECUTE:
+
+cd /home/willian/tracker_consultomaq
+flutter pub get
+flutter pub run flutter_launcher_icons
+flutter clean
+flutter build apk --debug
+
+═══════════════════════════════════════════════════════════════
+
+
+
+
+

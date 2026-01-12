@@ -1,0 +1,32 @@
+═══════════════════════════════════════════════════════════════
+  EXEMPLO DE DADOS ENVIADOS PARA API
+═══════════════════════════════════════════════════════════════
+
+URL: POST https://intranet.consultomaq.net/api/location/log
+
+HEADERS:
+  Content-Type: application/json
+
+BODY (JSON):
+{
+  "latitude": -23.186452,
+  "longitude": -46.884216,
+  "device_id": "1704547200000_1234",
+  "device_model": "Android Device",
+  "app_version": "1.0.0",
+  "observacao": "Localização do entregador"
+}
+
+═══════════════════════════════════════════════════════════════
+
+CAMPOS OBRIGATÓRIOS:
+  ✅ latitude (número)
+  ✅ longitude (número)
+  ✅ device_id (string)
+
+CAMPOS OPCIONAIS:
+  ⚪ device_model (string) - padrão: "Android Device"
+  ⚪ app_version (string) - padrão: "1.0.0"
+  ⚪ observacao (string) - padrão: "Localização do entregador"
+
+═══════════════════════════════════════════════════════════════

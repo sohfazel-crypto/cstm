@@ -1,0 +1,23 @@
+INSTRUÇÕES PARA ADICIONAR O ÍCONE:
+
+1. Salve o logo CONSULTOMAQ nesta pasta como "icon.png"
+2. A imagem deve ser:
+   - Formato: PNG
+   - Tamanho: 1024x1024 pixels (ou maior, será redimensionado)
+   - Fundo: Preto ou transparente
+   - Conteúdo: Logo CONSULTOMAQ completo
+
+3. Após salvar o arquivo, execute:
+   flutter pub get
+   flutter pub run flutter_launcher_icons
+
+4. Recompile o APK:
+   flutter build apk --debug
+
+O plugin flutter_launcher_icons irá gerar automaticamente todos os tamanhos
+necessários para Android em diferentes resoluções.
+
+
+
+
+

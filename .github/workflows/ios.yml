@@ -1,0 +1,51 @@
+name: Build iOS
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: # Permite executar manualmente
+
+jobs:
+  build-ios:
+    name: Build iOS App
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.38.6'
+        channel: 'stable'
+        cache: true
+    
+    - name: Get Flutter dependencies
+      run: flutter pub get
+    
+    - name: Install CocoaPods dependencies
+      run: |
+        cd ios
+        pod install
+        cd ..
+    
+    - name: Build iOS (no codesign)
+      run: |
+        flutter build ios --release --no-codesign
+    
+    - name: Upload iOS build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ios-build
+        path: build/ios/ipa/*.ipa
+        retention-days: 30
+    
+    - name: Upload iOS build folder
+      uses: actions/upload-artifact@v4
+      with:
+        name: ios-build-folder
+        path: build/ios/
+        retention-days: 7
